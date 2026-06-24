@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShiftPay Tracker — учёт смен</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Мини‑приложение для личной рутины</p>
+      <h1>ShiftPay Tracker</h1>
+      <p class="subtitle">Учёт рабочих смен, автоматический расчёт часов и оплаты, экспорт в CSV.</p>
+    </div>
+    <div class="hero-card">
+      <span>Итого к выплате</span>
+      <strong id="totalMoney">₪0.00</strong>
+      <small id="totalHours">0 ч</small>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <h2>Добавить смену</h2>
+      <form id="shiftForm">
+        <label>
+          Дата
+          <input id="date" type="date" required />
+        </label>
+        <div class="grid-2">
+          <label>
+            Начало
+            <input id="start" type="time" required />
+          </label>
+          <label>
+            Конец
+            <input id="end" type="time" required />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>
+            Перерыв, минут
+            <input id="breakMinutes" type="number" min="0" step="5" value="0" />
+          </label>
+          <label>
+            Ставка за час
+            <input id="rate" type="number" min="0" step="0.01" placeholder="например, 35" required />
+          </label>
+        </div>
+        <label>
+          Комментарий
+          <input id="note" type="text" placeholder="например, вечерняя смена" />
+        </label>
+        <button type="submit">Сохранить смену</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Сводка</h2>
+          <p>Фильтр по месяцу и быстрые итоги</p>
+        </div>
+        <input id="monthFilter" type="month" />
+      </div>
+      <div class="stats">
+        <article>
+          <span>Смен</span>
+          <strong id="shiftCount">0</strong>
+        </article>
+        <article>
+          <span>Часов</span>
+          <strong id="hoursStat">0</strong>
+        </article>
+        <article>
+          <span>Средняя смена</span>
+          <strong id="avgShift">0 ч</strong>
+        </article>
+      </div>
+      <div id="chart" class="chart-empty">Добавьте смены, чтобы увидеть диаграмму.</div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="section-head">
+        <div>
+          <h2>Мои смены</h2>
+          <p>Данные сохраняются в браузере через localStorage</p>
+        </div>
+        <div class="actions">
+          <button id="exportBtn" type="button" class="secondary">Экспорт CSV</button>
+          <button id="clearBtn" type="button" class="danger">Очистить</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Время</th>
+              <th>Перерыв</th>
+              <th>Часы</th>
+              <th>Оплата</th>
+              <th>Комментарий</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="shiftsBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="empty">Пока нет сохранённых смен.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Проект для демонстрации: HTML + CSS + JavaScript, без сервера, готов к деплою на GitHub Pages/Vercel.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
